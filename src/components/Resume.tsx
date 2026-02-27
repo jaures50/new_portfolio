@@ -1,6 +1,6 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import type { Experience } from '../types';
+import React from "react";
+import { motion } from "framer-motion";
+import type { Experience } from "../types";
 
 const Resume: React.FC = () => {
   const experiences: Experience[] = [
@@ -11,9 +11,9 @@ const Resume: React.FC = () => {
       description: [
         "Conception et mise en ligne du site vitrine de l'organisation",
         "Présentation des services liés aux énergies renouvelables",
-        "Optimisation pour une navigation fluide et meilleure visibilité"
+        "Optimisation pour une navigation fluide et meilleure visibilité",
       ],
-      lien: "https://ciaivertes.bj "
+      lien: "https://ciaivertes.bj ",
     },
     {
       title: "Développement de la Plateforme EduConnect",
@@ -22,9 +22,9 @@ const Resume: React.FC = () => {
       description: [
         "Système de publication d'actualités pour écoles",
         "Calendrier interactif pour événements scolaires",
-        "Système d'authentification sécurisé"
+        "Système d'authentification sécurisé",
       ],
-      lien: undefined
+      lien: undefined,
     },
     {
       title: "Développement de YUM VIBE'S FOOD",
@@ -33,18 +33,23 @@ const Resume: React.FC = () => {
       description: [
         "Plateforme de commande en ligne",
         "Système de gestion de livraison",
-        "Interface utilisateur intuitive"
+        "Interface utilisateur intuitive",
       ],
-      lien: undefined
-    }
+      lien: undefined,
+    },
   ];
 
   const educations = [
     {
       degree: "Baccalauréat",
       year: "2023",
-      institution: "Cp Ste Bakhita, Calavi"
-    }
+      institution: "Cp Ste Bakhita, Calavi",
+    },
+    {
+      degree: "EIG",
+      year: "2024 - 2026",
+      institution: "Ecole Internationale de Graphisme",
+    },
   ];
 
   return (
@@ -88,10 +93,13 @@ const Resume: React.FC = () => {
 
               <div className="space-y-4 mb-8">
                 {[
-                  { icon: 'bi-geo-alt', text: 'IITA Calavi, Bénin' },
-                  { icon: 'bi-envelope', text: 'jaureszogba@gmail.com' },
-                  { icon: 'bi-phone', text: '+229 0145413233 / 0166471512' },
-                  { icon: 'bi-linkedin', text: 'linkedin.com/in/jaur%C3%A8s-zogba-6a47282a3/' },
+                  { icon: "bi-geo-alt", text: "IITA Calavi, Bénin" },
+                  { icon: "bi-envelope", text: "jaureszogba@gmail.com" },
+                  { icon: "bi-phone", text: "+229 0145413233 / 0166471512" },
+                  {
+                    icon: "bi-linkedin",
+                    text: "linkedin.com/in/jaur%C3%A8s-zogba-6a47282a3/",
+                  },
                 ].map((item, index) => (
                   <div key={index} className="flex items-center gap-3">
                     <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
@@ -103,9 +111,11 @@ const Resume: React.FC = () => {
               </div>
 
               <div className="mb-8">
-                <h4 className="font-bold text-gray-900 mb-4">Centres d'intérêt</h4>
+                <h4 className="font-bold text-gray-900 mb-4">
+                  Centres d'intérêt
+                </h4>
                 <div className="flex flex-wrap gap-2">
-                  {['Bricolage', ].map((interest) => (
+                  {["Bricolage"].map((interest) => (
                     <span
                       key={interest}
                       className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm"
@@ -181,9 +191,7 @@ const Resume: React.FC = () => {
                 <div className="p-3 bg-green-100 rounded-lg">
                   <i className="bi bi-mortarboard text-2xl text-green-600"></i>
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900">
-                  Formation
-                </h3>
+                <h3 className="text-2xl font-bold text-gray-900">Formation</h3>
               </div>
 
               <div className="space-y-6">

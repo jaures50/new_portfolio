@@ -26,7 +26,7 @@ const Services: React.FC = () => {
       title: 'Montage Vidéo ',
       icon: 'bi-camera-video',
       description: '',
-      highlights: ['Montage vidéo']
+      highlights: ['Montage vidéo (canva) ']
     }
   ];
 
