@@ -9,21 +9,23 @@ type Organization = {
 };
 
 const organizations: Organization[] = [
-  {id: 'school',
-     name: 'EIG', 
-     icon: 'bi-person', 
-     imagePath: '/assets/img/person/eig.jpeg'},
   {
-    
+    id: 'school',
+    name: 'EIG',
+    icon: 'bi-building',
+    imagePath: '/assets/img/person/eig.jpeg',
+  },
+  {
     id: 'stage',
     name: 'DGI',
     icon: 'bi-building',
     imagePath: '/assets/img/person/dgi.jpeg',
-  },{
+  },
+  {
     id: 'company',
     name: 'AFeDDA',
     icon: 'bi-building',
-    imagePath: '/assets/img/person/afedda.jpeg  ',
+    imagePath: '/assets/img/person/afedda.jpeg',
   },
   {
     id: 'company',
@@ -74,7 +76,7 @@ const Organizations = () => {
       </div>
       <div className="organizations-grid">
         {organizations.map((organization) => (
-          <article className="organization-card" key={organization.id}>
+          <article className="organization-card" key={`${organization.id}-${organization.name}`}>
             {organization.imagePath ? (
               <button
                 className="organization-visual organization-preview-button"

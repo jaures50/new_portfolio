@@ -8,22 +8,18 @@ const Hero = () => {
     <section className="hero-section" aria-labelledby="home-title">
       <div className="hero-content">
         <div className="hero-copy">
-          <p className="eyebrow hero-eyebrow"><span /> </p>
+          <p className="eyebrow hero-eyebrow"><span /> {copy.home.eyebrow}</p>
           <h1 id="home-title">Jaurès <em>Zogba</em></h1>
           <p className="hero-role">{copy.home.role}</p>
           <p className="hero-intro">{copy.home.intro}</p>
           <div className="hero-actions">
-            <Link className="button bordure  button-primary" to="/projects">
+            <Link className="button bordure button-primary" to="/projects">
               {copy.home.projects} <span aria-hidden="true">↗</span>
             </Link>
             <Link className="text-link light-link" to="/contact">
               {copy.home.contact} <span aria-hidden="true">→</span>
             </Link>
           </div>
-          {/* <div className="hero-meta">
-            <span><i className="bi bi-geo-alt" aria-hidden="true" /> {copy.home.location}</span>
-            <span><i className="bi bi-circle-fill availability-dot" aria-hidden="true" /> {copy.home.focus}</span>
-          </div> */}
         </div>
         <div className="hero-portrait-wrap">
           <img

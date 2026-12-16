@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../LanguageContext';
 
-const icons = ['bi-code-slash', 'bi-vector-pen', 'bi-hdd', 'bi-camera-video'];
+const icons = ['bi-code-slash', 'bi-vector-pen', 'bi-hdd', 'bi-camera-video', 'bi-play-btn'];
 
 const Services = () => {
   const { copy } = useLanguage();

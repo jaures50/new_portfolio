@@ -31,7 +31,7 @@ const Layout = () => {
         <Link className="footer-mark" to="/" aria-label={copy.footer.home}>
           <img src="/assets/img/logo/logo.jpg" alt="" />
         </Link>
-        <span>© 2024 - {new Date().getFullYear()} Jaurès Zogba · Tous droits réservés</span>
+        <span>© 2024–{new Date().getFullYear()} Jaurès Zogba · {copy.footer.location} · {copy.footer.rights}</span>
         <Link to="/contact">{copy.footer.contact} <span aria-hidden="true">↗</span></Link>
       </footer>
     </>

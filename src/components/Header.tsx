@@ -10,8 +10,8 @@ const Header = () => {
   const links = [
     { to: '/', label: copy.nav.home, end: true },
     { to: '/about', label: copy.nav.about },
-    { to: '/projects', label: copy.nav.projects },
-    { to: '/resume', label: copy.nav.resume },
+/*     { to: '/projects', label: copy.nav.projects },
+ */    { to: '/resume', label: copy.nav.resume },
     { to: '/services', label: copy.nav.services },
     { to: '/contact', label: copy.nav.contact },
   ];
