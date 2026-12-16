@@ -48,7 +48,7 @@ const Resume = () => {
           ))}
           <a
             className="text-link"
-            href="https://drive.google.com/file/d/1QRV3NGwVuQCJgjT4LDW_DZqW8v4iUy7A/view?usp=sharing"
+            href="https://drive.google.com/drive/folders/1DWHh_p4kZHPedpNW3d6PSGaBjZPHiGvR?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
           >
