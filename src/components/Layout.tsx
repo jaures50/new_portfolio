@@ -1,55 +1,39 @@
-import type { ReactNode } from 'react';
+import { useEffect } from 'react';
+import { Link, Outlet, useLocation } from 'react-router-dom';
+import { useLanguage } from '../LanguageContext';
 import Header from './Header';
-import Hero from './Hero';
-import About from './About';
-import Contact from './Contact';
-import Portfolio from './Portfolio';
-import Resume from './Resume';
-import Services from './Services';
 
-interface LayoutProps {
-    children?: ReactNode;
-}
+const Layout = () => {
+  const { pathname } = useLocation();
+  const { copy, language } = useLanguage();
 
-const Layout = ({ children }: LayoutProps) => {
-    return (
-        <div className="min-h-screen bg-gray-50">
-            <div className="flex">
-                
-                {/* Sidebar - Cachée sur mobile, visible sur desktop */}
-                <div className="hidden lg:block w-64 xl:w-72 bg-white border-r border-gray-200">
-                    <div className="p-6 sticky top-0 h-screen overflow-y-auto">
-                        <Header />
-                    </div>
-                </div>
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const pageTitle = pathname === '/' ? copy.nav.home : ({
+      '/about': copy.nav.about,
+      '/projects': copy.nav.projects,
+      '/resume': copy.nav.resume,
+      '/services': copy.nav.services,
+      '/contact': copy.nav.contact,
+    }[pathname] ?? copy.nav.home);
+    document.title = `${pageTitle} — Jaurès Zogba`;
+    document.documentElement.lang = language;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', copy.home.intro);
+  }, [copy.home.intro, copy.nav, language, pathname]);
 
-                {/* Contenu principal */}
-                <div className="flex-1 w-full">
-                    {/* Sections principales */}
-                    <div className="w-full">
-                        <Hero />
-                        <About />
-                        <Resume />
-                        <Portfolio />
-                        <Services />
-                        <Contact />
-                    </div>
-
-                    {/* Contenu enfants optionnel */}
-                    {children && (
-                        <div className="px-4 lg:px-8 py-6 lg:py-8">
-                            <div className="max-w-6xl mx-auto">
-                                <div className="bg-white rounded-lg shadow-sm p-6">
-                                    {children}
-                                </div>
-                            </div>
-                        </div>
-                    )}
-                </div>
-
-            </div>
-        </div>
-    );
+  return (
+    <>
+      <Header />
+      <main className="page-main">
+        <Outlet />
+      </main>
+      <footer className="site-footer">
+        <Link className="footer-mark" to="/" aria-label={copy.footer.home}>JZ.</Link>
+        <span>© {new Date().getFullYear()} Jaurès Zogba · {copy.footer.location}</span>
+        <Link to="/contact">{copy.footer.contact} <span aria-hidden="true">↗</span></Link>
+      </footer>
+    </>
+  );
 };
 
 export default Layout;

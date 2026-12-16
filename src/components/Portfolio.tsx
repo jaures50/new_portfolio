@@ -1,135 +1,106 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import type { PortfolioItem } from '../types';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useLanguage } from '../LanguageContext';
 
-const Portfolio: React.FC = () => {
-  const [activeFilter, setActiveFilter] = useState<string>('all');
+const portfolioItems = [
+  { id: 1, title: 'AlloJaures', category: 'logos', imageUrl: '/assets/img/Canva/logo1.jpg' },
+  { id: 2, title: 'Carte de visite · recto', category: 'cartes', imageUrl: '/assets/img/Canva/carte_face1.png' },
+  { id: 3, title: 'Sparow Parfum', category: 'logos', imageUrl: '/assets/img/Canva/logo5.jpg' },
+  { id: 4, title: 'Événement COP30 · 01', category: 'affiches', imageUrl: '/assets/img/Canva/affiche7.jpg' },
+  { id: 5, title: 'Événement COP30 · 02', category: 'affiches', imageUrl: '/assets/img/Canva/affiche8.jpg' },
+  { id: 6, title: 'Anif', category: 'affiches', imageUrl: '/assets/img/Canva/affiche9.jpg' },
+  { id: 7, title: 'Machine de riz', category: 'affiches', imageUrl: '/assets/img/Canva/affiche10.jpg' },
+  { id: 8, title: 'Guide du charbon propre', category: 'affiches', imageUrl: '/assets/img/Canva/affiche11.jpg' },
+  { id: 9, title: 'Selos', category: 'affiches', imageUrl: '/assets/img/Canva/affiche2.jpg' },
+  { id: 10, title: 'Agricultures Services', category: 'affiches', imageUrl: '/assets/img/Canva/affiche3.jpg' },
+  { id: 11, title: 'Réveillon 2025 · 01', category: 'affiches', imageUrl: '/assets/img/Canva/affiche4.jpg' },
+  { id: 12, title: 'Réveillon 2025 · 02', category: 'affiches', imageUrl: '/assets/img/Canva/affiche5.jpg' },
+  { id: 13, title: 'Réveillon 2025 · 03', category: 'affiches', imageUrl: '/assets/img/Canva/affiche6.jpg' },
+  { id: 14, title: 'Cosmétique Boutiques', category: 'logos', imageUrl: '/assets/img/Canva/logo8.jpg' },
+  { id: 15, title: 'CIAI Vertes', category: 'web', imageUrl: '/assets/img/Canva/site1.png' },
+  { id: 16, title: 'MessanAgro', category: 'logos', imageUrl: '/assets/img/Canva/logo2.jpg' },
+  { id: 17, title: 'Rosaline', category: 'logos', imageUrl: '/assets/img/Canva/logo3.jpg' },
+  { id: 18, title: 'Marie-Flaubert', category: 'logos', imageUrl: '/assets/img/Canva/logo4.jpg' },
+  { id: 19, title: 'SellBook', category: 'logos', imageUrl: '/assets/img/Canva/Logo6.jpg' },
+  { id: 20, title: 'Blaise Arius Zogba', category: 'logos', imageUrl: '/assets/img/Canva/logo7.jpg' },
+  { id: 21, title: 'Bâche événementielle', category: 'baches', imageUrl: '/assets/img/Canva/bache1.jpg' },
+  { id: 22, title: 'Carte de visite · verso', category: 'cartes', imageUrl: '/assets/img/Canva/carte_face2.png' },
+] as const;
 
-  const portfolioItems: PortfolioItem[] = [
-    { id: 1, title: 'AlloJaures', category: 'logos', imageUrl: 'assets/img/Canva/logo1.jpg' },
-    { id: 4, title: 'Carte de Visite face 1', category: 'cartes', imageUrl: "assets/img/Canva/carte_face1.png" },
-    { id: 5, title: 'Sparow Parfun', category: 'logos', imageUrl: 'assets/img/Canva/logo5.jpg' },
-    { id: 6, title: "Evenement COP30-1 'Ciaivertes.bj'", category: 'affiches', imageUrl: 'assets/img/Canva/affiche7.jpg' },
-    { id: 6, title: "Evenement COP30-2 'Ciaivertes.bj'", category: 'affiches', imageUrl: 'assets/img/Canva/affiche8.jpg' },
-    { id: 6, title: 'Anif ', category: 'affiches', imageUrl: 'assets/img/Canva/affiche9.jpg' },
-    { id: 6, title: 'Machine de riz, etc', category: 'affiches', imageUrl: 'assets/img/Canva/affiche10.jpg' },
-    { id: 6, title: "Guide d'utilisation charbon propre 'Ciaiverts.bj'", category: 'affiches', imageUrl: 'assets/img/Canva/affiche11.jpg' },
-    { id: 6, title: 'Selos', category: 'affiches', imageUrl: 'assets/img/Canva/affiche2.jpg' },
-    { id: 6, title: 'Agicultures Services', category: 'affiches', imageUrl: 'assets/img/Canva/affiche3.jpg' },
-    { id: 6, title: '✨ Réveillon 2025 ✨1', category: 'affiches', imageUrl: 'assets/img/Canva/affiche4.jpg' },
-    { id: 6, title: '✨ Réveillon 2025 ✨2', category: 'affiches', imageUrl: 'assets/img/Canva/affiche5.jpg' },
-    { id: 6, title: '✨ Réveillon 2025 ✨3', category: 'affiches', imageUrl: 'assets/img/Canva/affiche6.jpg' },
-    { id: 6, title: 'Cosmetique Boutiques', category: 'logos', imageUrl: 'assets/img/Canva/logo8.jpg' },
-    { id: 8, title: "Ciaivertes : 'Ciaivertes.bj'", category: 'web', imageUrl: "assets/img/Canva/site1.png" },
-    { id: 9, title: 'MessanAgro', category: 'logos', imageUrl: 'assets/img/Canva/logo2.jpg' },
-    { id: 10, title: 'Rosaline', category: 'logos', imageUrl: 'assets/img/Canva/logo3.jpg' },
-    { id: 11, title: 'Marie-Flaubert', category: 'logos', imageUrl: 'assets/img/Canva/logo4.jpg' },
-    { id: 12, title: 'SellBook', category: 'logos', imageUrl: 'assets/img/Canva/Logo6.jpg' },
-    { id: 13, title: 'Blaise Arius ZOGBA', category: 'logos', imageUrl: 'assets/img/Canva/logo7.jpg' },
-    { id: 14, title: 'Bâche Événementielle', category: 'baches', imageUrl: "assets/img/Canva/bache1.jpg" },
-    { id: 15, title: 'Carte de Visite face 2', category: 'cartes', imageUrl: "assets/img/Canva/carte_face2.png" },
+const filterIds = ['all', 'web', 'logos', 'affiches', 'cartes', 'baches'] as const;
 
-
-  ];
-
-  const filters = [
-    { id: 'all', label: 'Tous les Projets' },
-    { id: 'logos', label: 'Logos' },
-    { id: 'affiches', label: 'Affiches' },
-    { id: 'baches', label: 'Bâches' },
-    { id: 'cartes', label: 'Cartes de visite' },
-    { id: 'web', label: 'Site Web & App Mobile' },
-  ];
-
+const Portfolio = () => {
+  const [activeFilter, setActiveFilter] = useState<(typeof filterIds)[number]>('all');
+  const { copy } = useLanguage();
   const filteredItems = activeFilter === 'all'
     ? portfolioItems
-    : portfolioItems.filter(item => item.category === activeFilter);
+    : portfolioItems.filter((item) => item.category === activeFilter);
 
   return (
-    <section id="portfolio" className="py-20 bg-red">
-      <div className="container mx-auto px-4 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">
-            Portfolio
-          </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Découvrez mes réalisations en design graphique et développement web
-          </p>
-        </motion.div>
-
-        {/* Filters */}
-        <div className="flex flex-wrap justify-center gap-2 mb-8">
-          {filters.map((filter) => (
-            <motion.button
-              key={filter.id}
-              onClick={() => setActiveFilter(filter.id)}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className={`px-6 py-2 rounded-full transition-all duration-300 ${activeFilter === filter.id
-                ? 'bg-blue-600 text-white shadow-lg'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                }`}
-            >
-              {filter.label}
-            </motion.button>
-          ))}
+    <section className="section section-work page-section" aria-labelledby="projects-title">
+      <div className="section-heading work-heading">
+        <div>
+          <p className="eyebrow"><span>02</span> / {copy.projects.eyebrow}</p>
+          <h1 id="projects-title">{copy.projects.title}<br /><em>{copy.projects.highlight}</em></h1>
         </div>
-
-        {/* Portfolio Grid */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeFilter}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
-            {filteredItems.map((item, index) => (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -10 }}
-                className="group relative overflow-hidden rounded-2xl shadow-lg "
-              >
-                <div className="relative h-64 overflow-hidden group">
-                 <a href={item.imageUrl}  target='_blanck' >  <img
-                    src={item.imageUrl}
-                    alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  /> </a>
-
-
-                </div>
-                <div className="absolute bottom-0 left-0 right-0 p-6 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                  <div className="bg-white/95 backdrop-blur-sm rounded-xl p-4">
-                    <h3 className="font-bold text-gray-900 mb-2">{item.title}</h3>
-                    <span className="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">
-                      {filters.find(f => f.id === item.category)?.label}
-                    </span>
-                  </div>
-                </div>
-
-              </motion.div>
-            ))}
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6"
-        >
-        </motion.div>
+        <p className="section-aside">{copy.projects.intro}</p>
       </div>
+
+      <div className="filter-list" role="group" aria-label={copy.projects.filterLabel}>
+        {filterIds.map((filter) => (
+          <button
+            key={filter}
+            className={activeFilter === filter ? 'filter-button is-selected' : 'filter-button'}
+            type="button"
+            onClick={() => setActiveFilter(filter)}
+            aria-pressed={activeFilter === filter}
+          >
+            {copy.projects.filters[filter]}
+          </button>
+        ))}
+      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          className="project-grid"
+          key={activeFilter}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+        >
+          {filteredItems.map((item, index) => {
+            const titleKey = item.id as keyof typeof copy.projects.projectTitles;
+            const title = copy.projects.projectTitles[titleKey] ?? item.title;
+
+            return (
+              <motion.a
+                className="project-card"
+                href={item.imageUrl}
+                key={item.id}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${copy.projects.openProject} ${title} ${copy.projects.newTab}`}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, delay: Math.min(index * 0.025, 0.2) }}
+              >
+                <span className="project-image-wrap">
+                  <img src={item.imageUrl} alt={title} loading="lazy" />
+                  <span className="project-open" aria-hidden="true">↗</span>
+                </span>
+                <span className="project-caption">
+                  <span>
+                    <strong>{title}</strong>
+                    <small>{copy.projects.categories[item.category]}</small>
+                  </span>
+                  <span className="project-number">{String(item.id).padStart(2, '0')}</span>
+                </span>
+              </motion.a>
+            );
+          })}
+        </motion.div>
+      </AnimatePresence>
     </section>
   );
 };

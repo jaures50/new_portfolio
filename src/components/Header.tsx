@@ -1,104 +1,79 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import type { NavItem, SocialLink } from '../types';
+import { useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useLanguage } from '../LanguageContext';
 
+const Header = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  const { copy, language, setLanguage } = useLanguage();
 
-const Header: React.FC = () => {
-  const [activeLink, setActiveLink] = useState<string>('#hero');
-  const [isScrolled, setIsScrolled] = useState<boolean>(false);
-
-  const navItems: NavItem[] = [
-    { id: '#hero', icon: 'bi-house', text: 'Accueil' },
-    { id: '#about', icon: 'bi-person', text: 'À propos' },
-    { id: '#resume', icon: 'bi-file-earmark-text', text: 'CV' },
-    { id: '#portfolio', icon: 'bi-images', text: 'Projets' },
-    { id: '#services', icon: 'bi-hdd-stack', text: 'Services' },
-    { id: '#contact', icon: 'bi-envelope', text: 'Contact' }
+  const links = [
+    { to: '/', label: copy.nav.home, end: true },
+    { to: '/about', label: copy.nav.about },
+    { to: '/projects', label: copy.nav.projects },
+    { to: '/resume', label: copy.nav.resume },
+    { to: '/services', label: copy.nav.services },
+    { to: '/contact', label: copy.nav.contact },
   ];
-
-  const socialLinks: SocialLink[] = [
-      { name: 'Github', icon: 'bi-github', href: 'https://github.com/jaures50' },
-    { name: 'linkedin', icon: 'bi-linkedin', href: 'https://www.linkedin.com/in/jaur%C3%A8s-zogba-6a47282a3/' }
-  ];
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const handleNavClick = (id: string, e: React.MouseEvent) => {
-    e.preventDefault();
-    setActiveLink(id);
-    const element = document.querySelector(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
-    <motion.header
-      initial={{ x: -100, opacity: 0 }}
-      animate={{ x: 0, opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed left-0 top-0 h-screen w-20 lg:w-64 z-50 flex flex-col justify-center py-8 transition-all duration-300 ${
-        isScrolled ? 'bg-gray-900/95 backdrop-blur-sm' : 'bg-gray-900'
-      }`}
-    >
-      <div className="flex-1 flex flex-col justify-center">
-        <nav className="px-4 lg:px-6">
-          <ul className="space-y-4 lg:space-y-6">
-            {navItems.map((item) => (
-              <motion.li
-                key={item.id}
-                whileHover={{ x: 10 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <a
-                  href={item.id}
-                  onClick={(e) => handleNavClick(item.id, e)}
-                  className={`flex items-center gap-3 p-3 rounded-lg transition-all duration-300 ${
-                    activeLink === item.id
-                      ? 'bg-blue-600 text-white shadow-lg'
-                      : 'text-gray-300 hover:bg-gray-800 hover:text-white'
-                  }`}
-                >
-                  <i className={`bi ${item.icon} text-lg lg:text-xl`}></i>
-                  <span className="hidden lg:inline font-medium">
-                    {item.text}
-                  </span>
-                </a>
-              </motion.li>
-            ))}
-          </ul>
-        </nav>
-
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="mt-8 px-4 lg:px-6"
+    <header className="site-header">
+      <Link className="wordmark" to="/" aria-label="Jaurès Zogba" onClick={() => setMenuOpen(false)}>
+        JZ<span>.</span>
+      </Link>
+      <nav
+        className={`main-nav${menuOpen ? ' is-open' : ''}`}
+        id="primary-navigation"
+        aria-label={copy.nav.primary}
+      >
+        {links.map((link) => (
+          <NavLink
+            key={link.to}
+            to={link.to}
+            end={link.end}
+            className={({ isActive }) => isActive ? 'is-active' : undefined}
+            aria-current={pathname === link.to ? 'page' : undefined}
+            onClick={() => setMenuOpen(false)}
+          >
+            {link.label}
+          </NavLink>
+        ))}
+      </nav>
+      <div className="header-tools">
+        <label className="language-picker">
+          <span className="visually-hidden">{copy.nav.language}</span>
+          <select
+            value={language}
+            onChange={(event) => {
+              const nextLanguage = event.target.value;
+              if (nextLanguage === 'fr' || nextLanguage === 'en' || nextLanguage === 'es') {
+                setLanguage(nextLanguage);
+              }
+            }}
+            aria-label={copy.nav.language}
+          >
+            <option value="fr">FR</option>
+            <option value="en">EN</option>
+            <option value="es">ES</option>
+          </select>
+        </label>
+        <Link className="header-cta" to="/contact">
+          {copy.nav.cta} <span aria-hidden="true">↗</span>
+        </Link>
+        <button
+          className={`menu-toggle${menuOpen ? ' is-open' : ''}`}
+          type="button"
+          aria-label={menuOpen ? copy.nav.closeMenu : copy.nav.openMenu}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((isOpen) => !isOpen)}
         >
-          <div className="flex justify-center lg:justify-start gap-4">
-            {socialLinks.map((link) => (
-              <motion.a
-                key={link.name}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ y: -5, scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                className="text-gray-400 hover:text-white transition-colors duration-300"
-              >
-                <i className={`bi ${link.icon} text-xl`}></i>
-              </motion.a>
-            ))}
-          </div>
-        </motion.div>
+          <span />
+          <span />
+          <span className="visually-hidden">{menuOpen ? copy.nav.closeMenu : copy.nav.openMenu}</span>
+        </button>
       </div>
-    </motion.header>
+    </header>
   );
 };
 
