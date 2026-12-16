@@ -19,7 +19,11 @@ const Header = () => {
   return (
     <header className="site-header">
       <Link className="wordmark" to="/" aria-label="Jaurès Zogba" onClick={() => setMenuOpen(false)}>
-        JZ<span>.</span>
+        <span className="wordmark-mark" aria-hidden="true">JZ</span>
+        <span className="wordmark-copy">
+          <strong>Jaurès Zogba</strong>
+          <small>{copy.nav.brandSubtitle}</small>
+        </span>
       </Link>
       <nav
         className={`main-nav${menuOpen ? ' is-open' : ''}`}
