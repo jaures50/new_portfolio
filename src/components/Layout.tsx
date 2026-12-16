@@ -28,7 +28,9 @@ const Layout = () => {
         <Outlet />
       </main>
       <footer className="site-footer">
-        <Link className="footer-mark" to="/" aria-label={copy.footer.home}>JZ.</Link>
+        <Link className="footer-mark" to="/" aria-label={copy.footer.home}>
+          <img src="/assets/img/logo/logo.jpg" alt="" />
+        </Link>
         <span>© {new Date().getFullYear()} Jaurès Zogba · {copy.footer.location}</span>
         <Link to="/contact">{copy.footer.contact} <span aria-hidden="true">↗</span></Link>
       </footer>

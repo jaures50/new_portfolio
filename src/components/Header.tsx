@@ -19,7 +19,7 @@ const Header = () => {
   return (
     <header className="site-header">
       <Link className="wordmark" to="/" aria-label="Jaurès Zogba" onClick={() => setMenuOpen(false)}>
-        <span className="wordmark-mark" aria-hidden="true">JZ</span>
+        <img className="wordmark-mark" src="/assets/img/logo/logo.jpg" alt="" />
         <span className="wordmark-copy">
           <strong>Jaurès Zogba</strong>
           <small>{copy.nav.brandSubtitle}</small>
