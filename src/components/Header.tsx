@@ -20,10 +20,7 @@ const Header = () => {
     <header className="site-header">
       <Link className="wordmark" to="/" aria-label="Jaurès Zogba" onClick={() => setMenuOpen(false)}>
         <img className="wordmark-mark" src="/assets/img/logo/logo.jpg" alt="" />
-        <span className="wordmark-copy">
-          <strong>Jaurès Zogba</strong>
-          <small>{copy.nav.brandSubtitle}</small>
-        </span>
+       
       </Link>
       <nav
         className={`main-nav${menuOpen ? ' is-open' : ''}`}
@@ -61,9 +58,9 @@ const Header = () => {
             <option value="es">ES</option>
           </select>
         </label>
-        <Link className="header-cta" to="/contact">
+       {/*  <Link className="header-cta" to="/contact">
           {copy.nav.cta} <span aria-hidden="true">↗</span>
-        </Link>
+        </Link> */}
         <button
           className={`menu-toggle${menuOpen ? ' is-open' : ''}`}
           type="button"

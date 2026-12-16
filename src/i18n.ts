@@ -75,30 +75,42 @@ export const translations = {
       cv: 'Consulter mon CV',
       visit: 'Visiter le site',
       experiences: [
+      
         {
-          title: 'Site web de CIAI Vertes',
+          title: 'Site web AFeDDA',
+          period: 'Octobre 2026',
+          company: 'AFeDDA',
+          description: "L'Association des Femmes pour le Développement Durable Accéléré (AFeDDA) est une organisation non gouvernementale (ONG) de la société civile basée au Bénin.",
+          link: 'https://afedda.bj/',
+        },
+
+        {
+          title: 'Systeme de vente CIAI VERTES',
+          period: 'Octobre 2026',
+          company: 'Systeme reserver aux personnels de l’organisation',
+          description: 'Un système de vente en ligne pour gérer les commandes et le suivi des livraisons.',
+          link: '',
+        },
+          {
+          title: 'Site web de CIAI VERTES',
           period: 'Août 2025',
           company: 'ciaivertes.bj',
           description: 'Mise en ligne d’un site vitrine pour présenter l’organisation et ses activités dans les énergies renouvelables.',
           link: 'https://ciaivertes.bj',
         },
         {
-          title: 'Plateforme EduConnect',
-          period: 'Juillet 2024',
-          company: 'Projet éducatif',
-          description: 'Une plateforme pensée pour réunir les actualités des établissements, un calendrier d’événements et l’authentification.',
-          link: '',
-        },
-        {
           title: 'YUM VIBE’S FOOD',
           period: 'Juillet 2024',
           company: 'Application de restauration',
           description: 'Un parcours de commande en ligne associé au suivi de livraison, pensé autour des besoins d’une activité de restauration.',
-          link: '',
+          link: 'https://yumvibes.netlify.app/',
         },
       ],
       educationItems: [
-        { period: '2024 — 2026', degree: 'EIG', institution: 'École Internationale de Graphisme' },
+        /* { period: '2026', degree: ' Licence en SIL', institution: ' Ecole Supérieure de Technologie et de Gestion ESTG' }, */
+        { period: '2026', degree: 'Certificat en python ', institution: 'Udemy (CP FORM TECH)' },
+        { period: '2025', degree: 'Certificat en React (Hooks, Contexte inclus, Redux )', institution: 'Udemy (Enzo Ustariz)' },
+        { period: '2023 — 2025', degree: 'Certificat en Développement Web & Mobile', institution: 'École Internationale de Graphisme EIG' },
         { period: '2023', degree: 'Baccalauréat', institution: 'CP Ste Bakhita, Calavi' },
       ],
     },
@@ -112,6 +124,7 @@ export const translations = {
       individual: 'Client particulier',
       enlarge: 'Agrandir le logo',
       closePreview: 'Fermer l’aperçu',
+      school: 'Lieu de formation',
     },
     services: {
       eyebrow: 'Services',
@@ -252,7 +265,7 @@ export const translations = {
         },
       ],
       educationItems: [
-        { period: '2024 — 2026', degree: 'EIG', institution: 'International School of Graphic Design' },
+        { period: '2023 — 2025', degree: 'EIG', institution: 'International School of Graphic Design' },
         { period: '2023', degree: 'Baccalaureate', institution: 'CP Ste Bakhita, Calavi' },
       ],
     },
@@ -266,6 +279,7 @@ export const translations = {
       individual: 'Individual client',
       enlarge: 'Enlarge logo',
       closePreview: 'Close preview',
+      school: 'Training place',
     },
     services: {
       eyebrow: 'Services',
@@ -406,7 +420,7 @@ export const translations = {
         },
       ],
       educationItems: [
-        { period: '2024 — 2026', degree: 'EIG', institution: 'Escuela Internacional de Diseño Gráfico' },
+        { period: '2023 — 2025', degree: 'EIG', institution: 'Escuela Internacional de Diseño Gráfico' },
         { period: '2023', degree: 'Bachillerato', institution: 'CP Ste Bakhita, Calavi' },
       ],
     },
@@ -420,6 +434,7 @@ export const translations = {
       individual: 'Cliente particular',
       enlarge: 'Ampliar el logotipo',
       closePreview: 'Cerrar la vista previa',
+      school: 'Lugar de formación',
     },
     services: {
       eyebrow: 'Servicios',

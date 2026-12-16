@@ -67,8 +67,8 @@ img { display: block; max-width: 100%; }
 .wordmark { display: flex; flex: 0 0 auto; align-items: center; gap: 10px; }
 .wordmark-mark {
   display: block;
-  width: 48px;
-  height: 48px;
+  width: 80px;
+  height: 80px;
   flex: 0 0 auto;
   object-fit: contain;
 }
@@ -82,7 +82,8 @@ img { display: block; max-width: 100%; }
   position: relative;
   padding: 9px 0;
   color: #4f5c78;
-  font-size: 13px;
+  font-size: 15px;
+  font-weight: bold;
   transition: color 180ms ease;
 }
 .main-nav a::after {
@@ -103,25 +104,31 @@ img { display: block; max-width: 100%; }
 .main-nav a.is-active::after, .main-nav a:hover::after { opacity: 1; }
 .header-cta {
   padding: 11px 15px;
+  margin-left: 12px;
   color: #171512;
-  background: var(--secondary);
   border: 1px solid var(--secondary);
-  border-radius: 4px;
-  font-size: 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
   transition: background 180ms ease, color 180ms ease;
 }
-.header-cta:hover { background: var(--secondary-light); border-color: var(--secondary-light); }
+.header-cta:hover { 
+   background: var(--secondary);
+   border-color: var(--secondary-light);
+   color: var(--primary);
+   }
 .header-cta span { margin-left: 8px; }
 .header-tools { display: flex; align-items: center; gap: 13px; }
 .language-picker select {
   min-width: 56px;
-  padding: 9px 8px;
+  padding: 13px 15px;
   color: var(--primary);
   background: transparent;
   border: 1px solid rgba(36, 58, 115, 0.22);
   border-radius: 4px;
   cursor: pointer;
   font-size: 11px;
+  font-weight: 600; 
 }
 .language-picker option { color: #171512; background: #fff; }
 .menu-toggle {
@@ -137,6 +144,7 @@ img { display: block; max-width: 100%; }
   background: transparent;
   border: 1px solid rgba(36, 58, 115, 0.22);
   cursor: pointer;
+  font-weight: 600;
 }
 .menu-toggle > span:not(.visually-hidden) {
   width: 17px;
@@ -680,4 +688,8 @@ img { display: block; max-width: 100%; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.bordure{
+  border-radius: 8px;
 }

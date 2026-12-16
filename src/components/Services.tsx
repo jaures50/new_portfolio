@@ -33,8 +33,8 @@ const Services = () => {
             </div>
           </motion.article>
         ))}
-      </div>
-      <Link className="button button-primary services-cta" to="/contact">
+      </div> 
+      <Link className="button bordure button-primary services-cta" to="/contact">
         {copy.services.cta} <span aria-hidden="true">↗</span>
       </Link>
     </section>

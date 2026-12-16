@@ -2,18 +2,46 @@ import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../LanguageContext';
 
 type Organization = {
-  id: 'stage' | 'company' | 'individual';
+  id: 'stage' | 'company' | 'individual' | 'school';
   name: string;
   icon: string;
   imagePath: string;
 };
 
 const organizations: Organization[] = [
+  {id: 'school',
+     name: 'EIG', 
+     icon: 'bi-person', 
+     imagePath: '/assets/img/person/eig.jpeg'},
   {
+    
     id: 'stage',
     name: 'DGI',
     icon: 'bi-building',
-    imagePath: '/assets/img/person/person-f-8.webp',
+    imagePath: '/assets/img/person/dgi.jpeg',
+  },{
+    id: 'company',
+    name: 'AFeDDA',
+    icon: 'bi-building',
+    imagePath: '/assets/img/person/afedda.jpeg  ',
+  },
+  {
+    id: 'company',
+    name: 'CIAI VERTES',
+    icon: 'bi-building',
+    imagePath: '/assets/img/person/ciaivertes.jpeg',
+  },
+  {
+    id: 'company',
+    name: 'Ovinode',
+    icon: 'bi-building',
+    imagePath: '/assets/img/person/ovinode.png',
+  },
+  {
+    id: 'company',
+    name: 'DataFret',
+    icon: 'bi-building',
+    imagePath: '/assets/img/person/datafret.webp',
   },
 ];
 
