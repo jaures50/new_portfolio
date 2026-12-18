@@ -10,8 +10,8 @@ const Header = () => {
   const links = [
     { to: '/', label: copy.nav.home, end: true },
     { to: '/about', label: copy.nav.about },
-/*     { to: '/projects', label: copy.nav.projects },
- */    { to: '/resume', label: copy.nav.resume },
+    { to: '/projects', label: copy.nav.projects },
+    { to: '/resume', label: copy.nav.resume },
     { to: '/services', label: copy.nav.services },
     { to: '/contact', label: copy.nav.contact },
   ];
@@ -20,7 +20,10 @@ const Header = () => {
     <header className="site-header">
       <Link className="wordmark" to="/" aria-label="Jaurès Zogba" onClick={() => setMenuOpen(false)}>
         <img className="wordmark-mark" src="/assets/img/logo/logo.jpg" alt="" />
-       
+        <span className="wordmark-copy">
+          <strong>Jaurès Zogba</strong>
+          <small>{copy.nav.brandSubtitle}</small>
+        </span>
       </Link>
       <nav
         className={`main-nav${menuOpen ? ' is-open' : ''}`}

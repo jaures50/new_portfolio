@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../LanguageContext';
+import GlassPrismScene from './GlassPrismScene';
 
 const Hero = () => {
   const { copy } = useLanguage();
@@ -8,7 +9,7 @@ const Hero = () => {
     <section className="hero-section" aria-labelledby="home-title">
       <div className="hero-content">
         <div className="hero-copy">
-          <p className="eyebrow hero-eyebrow"><span /> {copy.home.eyebrow}</p>
+          <p className="eyebrow hero-eyebrow"><span /> </p>
           <h1 id="home-title">Jaurès <em>Zogba</em></h1>
           <p className="hero-role">{copy.home.role}</p>
           <p className="hero-intro">{copy.home.intro}</p>
@@ -22,6 +23,7 @@ const Hero = () => {
           </div>
         </div>
         <div className="hero-portrait-wrap">
+          <GlassPrismScene />
           <img
             className="hero-portrait"
             src="/assets/img/profile-img2.png"

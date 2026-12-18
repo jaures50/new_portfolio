@@ -1,18 +1,10 @@
 import { useState, type PointerEvent } from 'react';
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../LanguageContext';
 
 const icons = ['bi-code-slash', 'bi-palette', 'bi-lightbulb'];
 const skillFilters = ['all', 'frontend', 'languages', 'tools', 'platforms'] as const;
-const skillGridVariants: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.045 } },
-};
-const skillCardVariants: Variants = {
-  hidden: { opacity: 0, y: 14 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.32, ease: 'easeOut' } },
-};
 const skills = [
   { name: 'React', category: 'frontend', icon: 'bi-code-slash', tone: 'react' },
   { name: 'TypeScript', category: 'languages', icon: 'bi-braces', tone: 'typescript' },
@@ -88,7 +80,7 @@ const About = () => {
           <p className="eyebrow"><span>+</span> {copy.about.skillsEyebrow}</p>
           <h2 id="about-skills-title">{copy.about.skillsTitle}</h2>
           <p>{copy.about.skillsIntro}</p>
-        </div>
+        </div> 
         <div className="skill-filters" role="group" aria-label={copy.about.skillsFilterLabel}>
           {skillFilters.map((filter) => (
             <button
@@ -104,16 +96,18 @@ const About = () => {
         </div>
         <motion.div
           className="skill-grid"
-          variants={skillGridVariants}
-          initial={shouldReduceMotion ? false : 'hidden'}
-          whileInView={shouldReduceMotion ? undefined : 'visible'}
-          viewport={{ once: true, amount: 0.12 }}
         >
-          {visibleSkills.map((skill) => (
+          {visibleSkills.map((skill, index) => (
             <motion.article
               className="skill-card"
               key={skill.name}
-              variants={skillCardVariants}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.32,
+                delay: shouldReduceMotion ? 0 : Math.min(index * 0.045, 0.36),
+                ease: 'easeOut',
+              }}
               layout={!shouldReduceMotion}
               whileHover={shouldReduceMotion ? undefined : {
                 y: -4,

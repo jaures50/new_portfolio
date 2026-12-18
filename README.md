@@ -23,6 +23,8 @@ npm run lint
 - Les structures et les chemins de leurs visuels sont définis dans `src/components/Organizations.tsx`.
 - Les visuels du portfolio sont dans `public/assets/img/Canva/`.
 - Le portrait et les coordonnées sont référencés dans les composants `Hero`, `About` et `Contact`.
+- La scène du prisme en verre est montée par `src/components/GlassPrismScene.tsx`; sa silhouette, Three.js et SVGLoader sont servis localement depuis `public/glass/`.
+- Les couleurs de la direction artistique sont définies dans `src/premium.css` (`#243a73` et `#f24c4c`).
 
 ## Déploiement
 
