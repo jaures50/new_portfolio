@@ -6,16 +6,9 @@ const portfolioItems = [
   { id: 1, title: 'AlloJaures', category: 'logos', imageUrl: '/assets/img/Canva/logo1.jpg' },
   { id: 2, title: 'Carte de visite · recto', category: 'cartes', imageUrl: '/assets/img/Canva/carte_face1.png' },
   { id: 3, title: 'Sparow Parfum', category: 'logos', imageUrl: '/assets/img/Canva/logo5.jpg' },
-  { id: 4, title: 'Événement COP30 · 01', category: 'affiches', imageUrl: '/assets/img/Canva/affiche7.jpg' },
-  { id: 5, title: 'Événement COP30 · 02', category: 'affiches', imageUrl: '/assets/img/Canva/affiche8.jpg' },
   { id: 6, title: 'Anif', category: 'affiches', imageUrl: '/assets/img/Canva/affiche9.jpg' },
-  { id: 7, title: 'Machine de riz', category: 'affiches', imageUrl: '/assets/img/Canva/affiche10.jpg' },
-  { id: 8, title: 'Guide du charbon propre', category: 'affiches', imageUrl: '/assets/img/Canva/affiche11.jpg' },
   { id: 9, title: 'Selos', category: 'affiches', imageUrl: '/assets/img/Canva/affiche2.jpg' },
   { id: 10, title: 'Agricultures Services', category: 'affiches', imageUrl: '/assets/img/Canva/affiche3.jpg' },
-  { id: 11, title: 'Réveillon 2025 · 01', category: 'affiches', imageUrl: '/assets/img/Canva/affiche4.jpg' },
-  { id: 12, title: 'Réveillon 2025 · 02', category: 'affiches', imageUrl: '/assets/img/Canva/affiche5.jpg' },
-  { id: 13, title: 'Réveillon 2025 · 03', category: 'affiches', imageUrl: '/assets/img/Canva/affiche6.jpg' },
   { id: 14, title: 'Cosmétique Boutiques', category: 'logos', imageUrl: '/assets/img/Canva/logo8.jpg' },
   { id: 15, title: 'CIAI Vertes', category: 'web', imageUrl: '/assets/img/Canva/site1.png' },
   { id: 16, title: 'MessanAgro', category: 'logos', imageUrl: '/assets/img/Canva/logo2.jpg' },
@@ -23,8 +16,8 @@ const portfolioItems = [
   { id: 18, title: 'Marie-Flaubert', category: 'logos', imageUrl: '/assets/img/Canva/logo4.jpg' },
   { id: 19, title: 'SellBook', category: 'logos', imageUrl: '/assets/img/Canva/Logo6.jpg' },
   { id: 20, title: 'Blaise Arius Zogba', category: 'logos', imageUrl: '/assets/img/Canva/logo7.jpg' },
-  { id: 21, title: 'Bâche événementielle', category: 'baches', imageUrl: '/assets/img/Canva/bache1.jpg' },
   { id: 22, title: 'Carte de visite · verso', category: 'cartes', imageUrl: '/assets/img/Canva/carte_face2.png' },
+  { id: 23, title: 'AFeDDA', category: 'web', imageUrl: '/assets/img/Canva/site2.png' },
 ] as const;
 
 const filterIds = ['all', 'web', 'logos', 'affiches', 'cartes', 'baches'] as const;
@@ -94,8 +87,8 @@ const Portfolio = () => {
                     <strong>{title}</strong>
                     <small>{copy.projects.categories[item.category]}</small>
                   </span>
-                  <span className="project-number">{String(item.id).padStart(2, '0')}</span>
-                </span>
+{/*                   <span className="project-number">{String(item.id).padStart(2, '0')}</span>
+ */}                </span>
               </motion.a>
             );
           })}

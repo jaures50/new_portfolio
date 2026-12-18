@@ -27,6 +27,10 @@ export const translations = {
       projects: 'Voir mes projets',
       contact: 'Me contacter',
       portrait: 'Portrait de Jaurès Zogba',
+      featuredEyebrow: 'Projets sélectionnés',
+      featuredTitle: 'Quelques réalisations',
+      featuredHighlight: 'à la une.',
+      allProjects: 'Voir tous mes projets',
     },
     about: {
       eyebrow: 'À propos',
@@ -202,6 +206,10 @@ export const translations = {
       projects: 'See my work',
       contact: 'Get in touch',
       portrait: 'Portrait of Jaurès Zogba',
+      featuredEyebrow: 'Selected work',
+      featuredTitle: 'A few projects',
+      featuredHighlight: 'in the spotlight.',
+      allProjects: 'See all projects',
     },
     about: {
       eyebrow: 'About',
@@ -376,6 +384,10 @@ export const translations = {
       projects: 'Ver mis proyectos',
       contact: 'Contactar',
       portrait: 'Retrato de Jaurès Zogba',
+      featuredEyebrow: 'Proyectos seleccionados',
+      featuredTitle: 'Algunos proyectos',
+      featuredHighlight: 'destacados.',
+      allProjects: 'Ver todos mis proyectos',
     },
     about: {
       eyebrow: 'Sobre mí',
