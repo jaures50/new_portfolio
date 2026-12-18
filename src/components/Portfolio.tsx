@@ -12,7 +12,6 @@ const portfolioItems = [
   { id: 14, title: 'Cosmétique Boutiques', category: 'logos', imageUrl: '/assets/img/Canva/logo8.jpg' },
   { id: 15, title: 'CIAI Vertes', category: 'web', imageUrl: '/assets/img/Canva/site1.png' },
   { id: 16, title: 'MessanAgro', category: 'logos', imageUrl: '/assets/img/Canva/logo2.jpg' },
-  { id: 17, title: 'Rosaline', category: 'logos', imageUrl: '/assets/img/Canva/logo3.jpg' },
   { id: 18, title: 'Marie-Flaubert', category: 'logos', imageUrl: '/assets/img/Canva/logo4.jpg' },
   { id: 19, title: 'SellBook', category: 'logos', imageUrl: '/assets/img/Canva/Logo6.jpg' },
   { id: 20, title: 'Blaise Arius Zogba', category: 'logos', imageUrl: '/assets/img/Canva/logo7.jpg' },
