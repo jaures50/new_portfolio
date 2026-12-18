@@ -52,7 +52,7 @@ const Hero = () => {
         </div>
 
         <div className="project-grid home-featured-grid">
-          {featuredProjects.map((project, index) => (
+          {featuredProjects.map((project) => (
             <a
               className="project-card"
               href={project.imageUrl}
