@@ -15,7 +15,6 @@ const Hero = () => {
       <section className="hero-section" aria-labelledby="home-title">
         <div className="hero-content">
           <div className="hero-copy">
-            <p className="eyebrow hero-eyebrow"><span /> {copy.home.eyebrow}</p>
             <h1 id="home-title">Jaurès <em>Zogba</em></h1>
             <p className="hero-role">{copy.home.role}</p>
             <p className="hero-intro">{copy.home.intro}</p>
