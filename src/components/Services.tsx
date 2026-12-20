@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../LanguageContext';
 
@@ -15,12 +14,9 @@ const Services = () => {
       </div>
       <div className="services-grid">
         {copy.services.items.map((service, index) => (
-          <motion.article
+          <article
             className="service-card"
             key={service.title}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: index * 0.07 }}
           >
             <div className="service-topline">
               <span>{String(index + 1).padStart(2, '0')}</span>
@@ -31,7 +27,7 @@ const Services = () => {
             <div className="service-tags">
               {service.tags.map((tag) => <span key={tag}>{tag}</span>)}
             </div>
-          </motion.article>
+          </article>
         ))}
       </div> 
       <Link className="button bordure button-primary services-cta" to="/contact">

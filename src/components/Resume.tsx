@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { useLanguage } from '../LanguageContext';
 import Organizations from './Organizations';
 
@@ -14,13 +13,10 @@ const Resume = () => {
       <p className="resume-intro">{copy.resume.intro}</p>
       <div className="resume-grid">
         <div className="timeline">
-          {copy.resume.experiences.map((experience, index) => (
-            <motion.article
+          {copy.resume.experiences.map((experience) => (
+            <article
               className="timeline-item"
               key={experience.title}
-              initial={{ opacity: 0, x: -12 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.35, delay: index * 0.08 }}
             >
               <span className="timeline-dot" aria-hidden="true" />
               <div className="timeline-topline">
@@ -34,7 +30,7 @@ const Resume = () => {
                   {copy.resume.visit} <span aria-hidden="true">↗</span>
                 </a>
               )}
-            </motion.article>
+            </article>
           ))}
         </div>
         <aside className="education-card">

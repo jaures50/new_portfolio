@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { useLanguage } from '../LanguageContext';
 
 const portfolioItems = [
@@ -52,47 +51,34 @@ const Portfolio = () => {
         ))}
       </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          className="project-grid"
-          key={activeFilter}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-        >
-          {filteredItems.map((item, index) => {
-            const titleKey = item.id as keyof typeof copy.projects.projectTitles;
-            const title = copy.projects.projectTitles[titleKey] ?? item.title;
+      <div className="project-grid">
+        {filteredItems.map((item) => {
+          const titleKey = item.id as keyof typeof copy.projects.projectTitles;
+          const title = copy.projects.projectTitles[titleKey] ?? item.title;
 
-            return (
-              <motion.a
-                className="project-card"
-                href={item.imageUrl}
-                key={item.id}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${copy.projects.openProject} ${title} ${copy.projects.newTab}`}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25, delay: Math.min(index * 0.025, 0.2) }}
-              >
-                <span className="project-image-wrap">
-                  <img src={item.imageUrl} alt={title} loading="lazy" />
-                  <span className="project-open" aria-hidden="true">↗</span>
+          return (
+            <a
+              className="project-card"
+              href={item.imageUrl}
+              key={item.id}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${copy.projects.openProject} ${title} ${copy.projects.newTab}`}
+            >
+              <span className="project-image-wrap">
+                <img src={item.imageUrl} alt={title} loading="lazy" />
+                <span className="project-open" aria-hidden="true">↗</span>
+              </span>
+              <span className="project-caption">
+                <span>
+                  <strong>{title}</strong>
+                  <small>{copy.projects.categories[item.category]}</small>
                 </span>
-                <span className="project-caption">
-                  <span>
-                    <strong>{title}</strong>
-                    <small>{copy.projects.categories[item.category]}</small>
-                  </span>
-{/*                   <span className="project-number">{String(item.id).padStart(2, '0')}</span>
- */}                </span>
-              </motion.a>
-            );
-          })}
-        </motion.div>
-      </AnimatePresence>
+              </span>
+            </a>
+          );
+        })}
+      </div>
     </section>
   );
 };

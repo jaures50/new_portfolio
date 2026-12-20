@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../LanguageContext';
-import GlassPrismScene from './GlassPrismScene';
 
 const featuredProjects = [
   { name: 'AFeDDA', category: 'web', imageUrl: '/assets/img/Canva/site2.png' },
@@ -30,7 +29,6 @@ const Hero = () => {
             </div>
           </div>
           <div className="hero-portrait-wrap">
-            <GlassPrismScene />
             <img
               className="hero-portrait"
               src="/assets/img/profile-img2.png"

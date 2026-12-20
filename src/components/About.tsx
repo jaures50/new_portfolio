@@ -1,5 +1,4 @@
-import { useState, type PointerEvent } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../LanguageContext';
 
@@ -23,21 +22,10 @@ const skills = [
 
 const About = () => {
   const { copy } = useLanguage();
-  const shouldReduceMotion = useReducedMotion();
   const [activeSkillFilter, setActiveSkillFilter] = useState<(typeof skillFilters)[number]>('all');
   const visibleSkills = activeSkillFilter === 'all'
     ? skills
     : skills.filter((skill) => skill.category === activeSkillFilter);
-
-  const handleSkillPointerMove = (event: PointerEvent<HTMLElement>) => {
-    if (shouldReduceMotion || event.pointerType !== 'mouse') return;
-
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = ((event.clientX - bounds.left) / bounds.width) * 100;
-    const y = ((event.clientY - bounds.top) / bounds.height) * 100;
-    event.currentTarget.style.setProperty('--pointer-x', `${x}%`);
-    event.currentTarget.style.setProperty('--pointer-y', `${y}%`);
-  };
 
   return (
     <section className="section section-about page-section" aria-labelledby="about-title">
@@ -46,18 +34,13 @@ const About = () => {
         <h1 id="about-title">{copy.about.title}<br /><em>{copy.about.highlight}</em></h1>
       </div>
       <div className="about-grid">
-        <motion.div
-          className="about-lead"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
+        <div className="about-lead">
           <p className="large-copy">{copy.about.lead}</p>
           <p className="body-copy">{copy.about.description}</p>
           <Link className="text-link" to="/resume">
             {copy.about.link} <span aria-hidden="true">↗</span>
           </Link>
-        </motion.div>
+        </div>
         <div className="about-details">
           {copy.about.steps.map((step, index) => (
             <div className="detail-row" key={step.title}>
@@ -68,19 +51,12 @@ const About = () => {
           ))}
         </div>
       </div>
-      <motion.section
-        className="about-skills"
-        aria-labelledby="about-skills-title"
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
-        whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.12 }}
-        transition={{ duration: 0.55, ease: 'easeOut' }}
-      >
+      <section className="about-skills" aria-labelledby="about-skills-title">
         <div className="about-skills-heading">
           <p className="eyebrow"><span>+</span> {copy.about.skillsEyebrow}</p>
           <h2 id="about-skills-title">{copy.about.skillsTitle}</h2>
           <p>{copy.about.skillsIntro}</p>
-        </div> 
+        </div>
         <div className="skill-filters" role="group" aria-label={copy.about.skillsFilterLabel}>
           {skillFilters.map((filter) => (
             <button
@@ -94,37 +70,18 @@ const About = () => {
             </button>
           ))}
         </div>
-        <motion.div
-          className="skill-grid"
-        >
-          {visibleSkills.map((skill, index) => (
-            <motion.article
-              className="skill-card"
-              key={skill.name}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.32,
-                delay: shouldReduceMotion ? 0 : Math.min(index * 0.045, 0.36),
-                ease: 'easeOut',
-              }}
-              layout={!shouldReduceMotion}
-              whileHover={shouldReduceMotion ? undefined : {
-                y: -4,
-                scale: 1.015,
-                transition: { duration: 0.18 },
-              }}
-              onPointerMove={handleSkillPointerMove}
-            >
+        <div className="skill-grid">
+          {visibleSkills.map((skill) => (
+            <article className="skill-card" key={skill.name}>
               <span className={`skill-card-icon skill-tone-${skill.tone}`} aria-hidden="true">
                 <i className={`bi ${skill.icon}`} />
               </span>
               <strong>{skill.name}</strong>
               <span className="skill-card-category">{copy.about.skillCategories[skill.category]}</span>
-            </motion.article>
+            </article>
           ))}
-        </motion.div>
-      </motion.section>
+        </div>
+      </section>
     </section>
   );
 };
